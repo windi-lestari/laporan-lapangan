@@ -108,7 +108,7 @@ Prasyarat: Node.js terpasang, serta aplikasi Expo Go di HP atau emulator Android
 Berikut tangkapan layar aplikasi yang berjalan di perangkat melalui Expo Go.
 
 ### 1. Halaman utama (formulir kosong)
-![Halaman utama](screenshots/awal.jpeg)
+![Halaman utama](docs/screenshots/awal.jpeg)
 
 ### 2. Tambah laporan (formulir terisi)
 ![Tambah laporan](screenshots/tambah.jpeg)
