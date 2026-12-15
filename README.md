@@ -1,57 +1,109 @@
-# Welcome to your Expo app 👋
+# Aplikasi Laporan Kondisi Lapangan
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi mobile untuk mencatat laporan kondisi lapangan secara offline. Dibuat dengan React Native (Expo) dan TypeScript, dengan penyimpanan data lokal menggunakan SQLite.
 
-## Get started
+## Deskripsi
 
-1. Install dependencies
+Petugas lapangan dapat mencatat temuan di suatu lokasi, menandainya dengan status kondisi, dan melihat kembali seluruh laporan yang pernah dibuat. Seluruh data disimpan di perangkat sehingga aplikasi tetap dapat digunakan tanpa koneksi internet.
 
-   ```bash
-   npm install
-   ```
+## Fitur
 
-2. Start the app
+- **Tambah laporan** berisi lokasi atau titik pantau, status kondisi, dan catatan.
+- **Status kondisi** dengan tiga pilihan berwarna: Aman (hijau), Perlu Perbaikan (oranye), dan Bahaya (merah).
+- **Daftar laporan** diurutkan dari yang terbaru, lengkap dengan tanggal dan jam pembuatan.
+- **Edit laporan** yang sudah tersimpan.
+- **Hapus laporan** dengan dialog konfirmasi.
+- **Validasi input**: nama lokasi wajib diisi.
+- **Penyimpanan offline**: data tetap ada setelah aplikasi ditutup.
 
-   ```bash
-   npx expo start
-   ```
+## Teknologi
 
-In the output, you'll find options to open the app in a
+| Komponen | Keterangan |
+| --- | --- |
+| Framework | React Native dengan Expo |
+| Bahasa | TypeScript (.ts dan .tsx) |
+| Database | expo-sqlite (API asynchronous) |
+| Navigasi | Expo Router (template bawaan Expo) |
+| Area aman layar | react-native-safe-area-context |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Struktur File
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+laporan-lapangan/
+├── src/
+│   ├── app/
+│   │   └── index.tsx          # Halaman utama, memanggil LaporanScreen
+│   ├── database.ts            # Inisialisasi tabel dan fungsi CRUD
+│   └── LaporanScreen.tsx      # Antarmuka: formulir dan daftar laporan
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Struktur Database
 
-### Other setup steps
+Nama database: `laporan_lapangan.db`, tabel `laporan`.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Kolom | Tipe | Keterangan |
+| --- | --- | --- |
+| id | INTEGER | Primary key, auto increment |
+| lokasi | TEXT | Wajib diisi |
+| kondisi | TEXT | Aman, Perlu Perbaikan, atau Bahaya |
+| deskripsi | TEXT | Catatan temuan (boleh kosong) |
+| tanggal | TEXT | Waktu pembuatan laporan |
 
-## Learn more
+## Fungsi CRUD (database.ts)
 
-To learn more about developing your project with Expo, look at the following resources:
+| Operasi | Fungsi | Keterangan |
+| --- | --- | --- |
+| Create | `tambahLaporan` | Menambah laporan baru dan mengisi tanggal otomatis |
+| Read | `ambilSemuaLaporan` | Mengambil semua laporan, terbaru di atas |
+| Update | `updateLaporan` | Mengubah lokasi, kondisi, dan deskripsi berdasarkan id |
+| Delete | `hapusLaporan` | Menghapus laporan berdasarkan id |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Fungsi pendukung: `getDBConnection` (koneksi database yang dipakai ulang) dan `initDatabase` (membuat tabel jika belum ada).
 
-## Join the community
+## Cara Instalasi dan Menjalankan
 
-Join our community of developers creating universal apps.
+Prasyarat: Node.js terpasang, serta aplikasi Expo Go di HP atau emulator Android/iOS.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-"# laporan-lapangan" 
+1. Buat proyek Expo:
+   ```
+   npx create-expo-app@latest laporan-lapangan
+   ```
+2. Masuk ke folder proyek:
+   ```
+   cd laporan-lapangan
+   ```
+3. Pasang dependensi:
+   ```
+   npx expo install expo-sqlite react-native-safe-area-context
+   ```
+4. Salin `database.ts` dan `LaporanScreen.tsx` ke folder `src/`.
+5. Ganti isi `src/app/index.tsx` dengan:
+   ```tsx
+   import LaporanScreen from '../LaporanScreen';
+
+   export default LaporanScreen;
+   ```
+6. Jalankan aplikasi:
+   ```
+   npx expo start
+   ```
+7. Pindai kode QR dengan Expo Go, atau tekan `a` untuk emulator Android.
+
+## Cara Penggunaan
+
+1. Isi **Lokasi / Titik Pantau**, misalnya "Gudang Sektor B".
+2. Pilih **Status Kondisi**: Aman, Perlu Perbaikan, atau Bahaya.
+3. Isi **Catatan / Deskripsi** (opsional).
+4. Tekan **Simpan Laporan**. Laporan muncul di daftar di bawah formulir.
+5. Tekan **Edit** pada sebuah laporan untuk mengubahnya, lalu **Update Laporan**. Tekan **Batal** untuk membatalkan pengeditan.
+6. Tekan **Hapus** untuk menghapus laporan setelah konfirmasi.
+
+## Pengembangan Lanjutan (Saran)
+
+- Lampiran foto temuan menggunakan kamera.
+- Pencatatan koordinat GPS otomatis.
+- Filter dan pencarian laporan berdasarkan kondisi atau lokasi.
+- Ekspor laporan ke CSV atau PDF.
+- Build APK menggunakan Expo Application Services (EAS).
