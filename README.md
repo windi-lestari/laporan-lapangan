@@ -111,13 +111,13 @@ Berikut tangkapan layar aplikasi yang berjalan di perangkat melalui Expo Go.
 ![Halaman utama](docs/screenshots/awal.jpeg)
 
 ### 2. Tambah laporan (formulir terisi)
-![Tambah laporan](screenshots/tambah.jpeg)
+![Tambah laporan](docs/screenshots/tambah.jpeg)
 
 ### 3. Edit laporan tersimpan
-![Daftar laporan](screenshots/edit.jpeg)
+![Daftar laporan](docs/screenshots/edit.jpeg)
 
 ### 4. Hapus laporan
-![Konfirmasi hapus](screenshots/hapus.jpeg)
+![Konfirmasi hapus](docs/screenshots/hapus.jpeg)
 
 ## Pengembangan Lanjutan (Saran)
 
