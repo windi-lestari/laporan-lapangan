@@ -2,6 +2,9 @@
 
 Aplikasi mobile untuk mencatat laporan kondisi lapangan secara offline. Dibuat dengan React Native (Expo) dan TypeScript, dengan penyimpanan data lokal menggunakan SQLite.
 
+**Nama:** Windi Lestari 
+**NIM/NIS:** 41155050240019
+
 ## Deskripsi
 
 Petugas lapangan dapat mencatat temuan di suatu lokasi, menandainya dengan status kondisi, dan melihat kembali seluruh laporan yang pernah dibuat. Seluruh data disimpan di perangkat sehingga aplikasi tetap dapat digunakan tanpa koneksi internet.
@@ -99,6 +102,22 @@ Prasyarat: Node.js terpasang, serta aplikasi Expo Go di HP atau emulator Android
 4. Tekan **Simpan Laporan**. Laporan muncul di daftar di bawah formulir.
 5. Tekan **Edit** pada sebuah laporan untuk mengubahnya, lalu **Update Laporan**. Tekan **Batal** untuk membatalkan pengeditan.
 6. Tekan **Hapus** untuk menghapus laporan setelah konfirmasi.
+
+## Tampilan Aplikasi (Bukti Screenshot)
+
+Berikut tangkapan layar aplikasi yang berjalan di perangkat melalui Expo Go.
+
+### 1. Halaman utama (formulir kosong)
+![Halaman utama](screenshots/awal.jpeg)
+
+### 2. Tambah laporan (formulir terisi)
+![Tambah laporan](screenshots/tambah.jpeg)
+
+### 3. Edit laporan tersimpan
+![Daftar laporan](screenshots/edit.jpeg)
+
+### 4. Hapus laporan
+![Konfirmasi hapus](screenshots/hapus.jpeg)
 
 ## Pengembangan Lanjutan (Saran)
 
